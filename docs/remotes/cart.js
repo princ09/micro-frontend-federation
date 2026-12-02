@@ -1,0 +1,1 @@
+export function mount(el, ctx) { const store = ctx.shared.get('store'); el.innerHTML = '<h3>Cart (remote)</h3><div id="n">0 items</div>'; const render = () => el.querySelector('#n').textContent = store.cart.length + ' items: ' + (store.cart.join(', ') || 'empty'); ctx.on('add-to-cart', item => { store.cart.push(item); render(); }); render(); }

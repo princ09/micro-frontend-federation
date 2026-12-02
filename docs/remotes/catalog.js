@@ -1,0 +1,1 @@
+export function mount(el, ctx) { el.innerHTML = '<h3>Catalog (remote)</h3>' + ['Keyboard', 'Monitor', 'Mouse'].map(i => `<button>${i}</button>`).join(' '); el.querySelectorAll('button').forEach(b => b.onclick = () => ctx.emit('add-to-cart', b.textContent)); }

@@ -1,0 +1,8 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Micro-frontend Federation</title><link rel="stylesheet" href="theme.css"></head><body>
+<header><h1>Micro-frontends with runtime federation</h1><span class="sub">The shell (host) loads independently deployed remotes by URL at runtime. Remotes talk through an event bus and share one store singleton.</span></header>
+<main><div class="cols2"><div class="panel" id="catalog"></div><div class="panel" id="cart"></div></div><div class="panel" id="broken"></div><p class="mut">The third box is a deliberately broken remote: the shell survives. Source: <a href="https://github.com/princ09/micro-frontend-federation">github.com/princ09/micro-frontend-federation</a></p></main>
+<script type="module">
+import {Host} from './federation.js'; const h=new Host({importer:u=>import(new URL(u,location.href))}); h.shared.provide('store','1.0.0',{cart:[]});
+h.register('catalog','./remotes/catalog.js'); h.register('cart','./remotes/cart.js'); h.register('broken','./remotes/broken.js'); // swap URLs to deploy remotes separately
+for(const n of ['cart','catalog','broken']) h.mount(n,document.getElementById(n));
+</script></body></html>
